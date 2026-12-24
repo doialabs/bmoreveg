@@ -3,7 +3,7 @@
 > bmoreveg is a curated guide to the best vegetarian, vegan, and veg-friendly
 > restaurants, cafes, and bakeries in Baltimore, Maryland. Every listing is
 > hand-picked and verified, with neighborhood, price tier, dish recommendations,
-> and an interactive map. Last reviewed: September 2026.
+> and an interactive map. Last reviewed: December 2026.
 
 ## About
 
@@ -33,14 +33,14 @@
 - [Sangam](https://bmoreveg.com/#sangam) — South Indian, Cockeysville (north of Timonium). Crispy dosas and South Indian thalis. https://sangamindiancuisine.com
 - [Ekiben](https://bmoreveg.com/#ekiben) — Asian fusion, Hampden & Fells Point. Generous steamed buns and bowls, including vegan tofu and tempura options. https://ekibenbaltimore.com
 - [True Chesapeake Oyster Co.](https://bmoreveg.com/#true-chesapeake-oyster-co) — Seafood (pescatarian), Hampden. Farm-to-table oyster bar in the historic Whitehall Mill. https://truechesapeake.com
-- [Woodberry Kitchen](https://bmoreveg.com/#woodberry-kitchen) — New American, Hampden. Pioneering farm-to-table kitchen, now serving as the Tavern at Woodberry Kitchen. https://www.woodberrykitchen.com
+- [Woodberry Kitchen](https://bmoreveg.com/#woodberry-kitchen) — New American, Hampden. Pioneering farm-to-table kitchen, now serving as the Tavern at Woodberry Kitchen; closing April 30, 2027. https://www.woodberrykitchen.com
 - [The Duchess](https://bmoreveg.com/#the-duchess) — Chamorro & English pub, Hampden. Pacific Islander and pub cooking with strong veg options. https://www.theduchessbaltimore.com
 - [Seppia](https://bmoreveg.com/#seppia) — Coastal Italian, Hampden. From the La Cuchara team; handmade pastas and seasonal vegetable plates. https://www.seppiabaltimore.com
 - [Dylan's Oyster Cellar](https://bmoreveg.com/#dylans-oyster-cellar) — Oyster bar (pescatarian), Hampden. Corner raw bar with impeccably shucked Chesapeake and East Coast oysters. https://dylansoyster.com
 - [La Barrita Restobar](https://bmoreveg.com/#la-barrita) — Argentinian, Butchers Hill / Fells Point. Empanadas, grilled provoleta, and a wine list. https://www.labarritarestobar.com
-- [Di Pasquale's Italian Marketplace](https://bmoreveg.com/#di-pasquales-italian-marketplace) — Italian market & deli, Canton. Family-run since 1914; house-made mozzarella, pastas, and sandwiches. https://www.dipasquales.com
+- [Di Pasquale's Italian Marketplace](https://bmoreveg.com/#di-pasquales-italian-marketplace) — Italian market & deli, Brewers Hill (moved from Highlandtown). Family-run since 1914; house-made mozzarella, pastas, and sandwiches. https://www.dipasquales.com
 - [The Land of Kush](https://bmoreveg.com/#the-land-of-kush) — Vegan soul food, Downtown / Seton Hill. Fully vegan soul food institution since 2011; vegan Maryland crab cakes, barbecue rib tips, collard greens. https://landofkush.com
-- [Cazbar](https://bmoreveg.com/#cazbar) — Turkish, Downtown. Extensive vegetarian meze spread you can build a full meal from. https://www.cazbar.com
+- [CazBistro (formerly Cazbar)](https://bmoreveg.com/#cazbar) — Modern Turkish, Downtown. Extensive vegetarian meze spread you can build a full meal from. https://cazbistro.com
 - [Little Georgia](https://bmoreveg.com/#little-georgia) — Georgian, Reisterstown. Khachapuri and khinkali with a deep Georgian wine list. https://little-georgia.square.site
 - [Royal Taj](https://bmoreveg.com/#royal-taj) — Indian, Columbia. Upscale Indian fine dining with an extensive vegetarian menu. https://royaltajmd.com
 - [Ananda](https://bmoreveg.com/#ananda) — Indian, Fulton (Maple Lawn). Refined Indian dining from the Ambassador Dining Room team. https://anandarestaurant.net
