@@ -329,6 +329,7 @@ main {
     font-weight: 400;
 }
 .veg-badge { font-weight: 500; }
+.veg-badge, .place .price { white-space: nowrap; }
 .veg-badge.all-veg { color: var(--accent); }
 .veg-badge.veg-friendly { color: var(--carrot-text); }
 .veg-badge.pescatarian { color: var(--teal); }
@@ -365,6 +366,7 @@ main {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.18em;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
     padding: 0.3rem 0;
 }
 .place-links a:visited { color: var(--accent); }
