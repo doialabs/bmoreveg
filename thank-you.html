@@ -12,26 +12,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/styles.css?v=2">
     <script defer data-domain="bmoreveg.com" src="https://plausible.io/js/script.js"></script>
     <style>
         body { min-height: 100vh; display: flex; flex-direction: column; }
-        header {
-            padding: 2rem;
-            min-height: auto;
-            background:
-                radial-gradient(ellipse at 20% 80%, rgba(245, 121, 74, 0.15) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(45, 90, 39, 0.12) 0%, transparent 50%),
-                var(--bg);
-        }
-        @media (prefers-color-scheme: dark) {
-            header {
-                background:
-                    radial-gradient(ellipse at 20% 80%, rgba(245, 121, 74, 0.08) 0%, transparent 50%),
-                    radial-gradient(ellipse at 80% 20%, rgba(92, 180, 80, 0.06) 0%, transparent 50%),
-                    var(--bg);
-            }
-        }
+        header { padding: 2rem; }
         .logo-container { gap: 0.75rem; }
         .carrot-logo { width: 50px; height: 50px; }
         .logo { font-size: 2rem; text-decoration: none; }
@@ -41,28 +26,14 @@
         .thank-you-icon { font-size: 4rem; margin-bottom: 1.5rem; }
         .thank-you h1 {
             font-family: 'Newsreader', Georgia, serif;
-            font-size: 2.5rem;
+            font-size: 2.1rem;
             font-weight: 500;
-            font-style: italic;
             margin-bottom: 1rem;
             color: var(--accent);
         }
         .thank-you p { color: var(--text-muted); margin-bottom: 2rem; }
-        .back-link {
-            display: inline-block;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            background: var(--gradient-accent);
-            color: white;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            text-decoration: none;
-            transition: opacity 0.2s, transform 0.2s;
-        }
-        .back-link:hover { opacity: 0.9; transform: translateY(-1px); }
+        .back-link { display: inline-block; font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 500; background: var(--accent); color: var(--bg); padding: 0.65rem 1.1rem; border-radius: 6px; text-decoration: none; }
+        .back-link:hover { opacity: 0.9; color: var(--bg); }
     </style>
 </head>
 <body>

@@ -32,13 +32,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <link rel="preconnect" href="https://a.tile.openstreetmap.org">
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/styles.css?v=2">
     <script defer data-domain="bmoreveg.com" src="https://plausible.io/js/script.js"></script>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
 
-    <header class="hero">
+    <header class="masthead">
         <div class="logo-container">
             <svg class="carrot-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="80" height="80" role="img" aria-label="bmoreveg carrot logo">
                 <title>bmoreveg carrot logo</title>
@@ -61,14 +61,9 @@
             <h1 class="logo">bmoreveg</h1>
         </div>
         <p class="tagline">A guide to veg-friendly dining in Baltimore and beyond</p>
-        <p class="hero-stat">Curated veg-friendly spots across Baltimore</p>
-        <div class="hero-scroll-cue" aria-hidden="true">
-            <span>Scroll to explore</span>
-            <svg viewBox="0 0 24 24" width="20" height="20"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </div>
     </header>
 
-    <nav aria-label="Main navigation">
+    <nav class="site-nav" aria-label="Main navigation">
         <a href="#map-section">Map</a>
         <a href="#coffee">Coffee</a>
         <a href="#bakeries">Bakeries</a>
@@ -76,45 +71,47 @@
         <a href="#about">About</a>
     </nav>
 
-    <section id="map-section">
-        <h2>Find Your Next Meal</h2>
+    <div class="filters" role="search" aria-label="Filter restaurants">
+        <div class="filters-inner">
+            <label class="filter-field">
+                <span class="sr-only">Neighborhood</span>
+                <select id="neighborhood-select">
+                    <option value="all">All neighborhoods</option>
+                    <option value="hampden">Hampden</option>
+                    <option value="remington">Remington</option>
+                    <option value="canton">Canton</option>
+                    <option value="fells-point">Fells Point</option>
+                    <option value="mt-vernon">Mt. Vernon</option>
+                    <option value="downtown">Downtown</option>
+                    <option value="station-north">Station North</option>
+                    <option value="roland-park">Roland Park</option>
+                    <option value="timonium">Timonium</option>
+                    <option value="columbia">Columbia</option>
+                    <option value="reisterstown">Reisterstown</option>
+                </select>
+            </label>
+            <label class="filter-field price-field">
+                <span class="sr-only">Price</span>
+                <select id="price-select">
+                    <option value="all">Any price</option>
+                    <option value="1">$</option>
+                    <option value="2">$$</option>
+                    <option value="3">$$$</option>
+                </select>
+            </label>
+        </div>
+        <div class="filters-status">
+            <p class="results-count">Showing <span id="count">25</span> spots<button type="button" class="clear-filters" id="clear-filters-btn" hidden>Clear filters</button></p>
+            <button type="button" class="map-toggle" id="map-toggle" aria-expanded="false" aria-controls="map-section">Show map</button>
+        </div>
+    </div>
+
+    <section id="map-section" hidden>
+        <h2 class="sr-only">Map of every spot</h2>
         <div id="map">
             <div class="map-loading" id="map-loading">Loading map&hellip;</div>
         </div>
     </section>
-
-    <div class="filters" role="search" aria-label="Filter restaurants">
-        <div class="filters-inner">
-            <div class="filter-group">
-                <span class="filter-label" id="neighborhood-label">Neighborhood</span>
-                <div class="filter-buttons" id="neighborhood-filters" role="group" aria-labelledby="neighborhood-label">
-                    <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="hampden">Hampden</button>
-                    <button class="filter-btn" data-filter="remington">Remington</button>
-                    <button class="filter-btn" data-filter="canton">Canton</button>
-                    <button class="filter-btn" data-filter="fells-point">Fells Point</button>
-                    <button class="filter-btn" data-filter="mt-vernon">Mt. Vernon</button>
-                    <button class="filter-btn" data-filter="downtown">Downtown</button>
-                    <button class="filter-btn" data-filter="station-north">Station North</button>
-                    <button class="filter-btn" data-filter="roland-park">Roland Park</button>
-                    <button class="filter-btn" data-filter="timonium">Timonium</button>
-                    <button class="filter-btn" data-filter="columbia">Columbia</button>
-                    <button class="filter-btn" data-filter="reisterstown">Reisterstown</button>
-                </div>
-            </div>
-            <div class="filter-group">
-                <span class="filter-label" id="price-label">Price</span>
-                <div class="filter-buttons" id="price-filters" role="group" aria-labelledby="price-label">
-                    <button class="filter-btn active" data-price="all">All</button>
-                    <button class="filter-btn price-btn" data-price="1">$</button>
-                    <button class="filter-btn price-btn" data-price="2">$$</button>
-                    <button class="filter-btn price-btn" data-price="3">$$$</button>
-                </div>
-            </div>
-            <button class="clear-filters" id="clear-filters-btn">Clear all filters</button>
-            <p class="results-count">Showing <span id="count">25</span> spots</p>
-        </div>
-    </div>
 
     <!-- Neighborhood intro banner (shown when a neighborhood filter is active) -->
     <div class="neighborhood-intro" id="neighborhood-intro" aria-live="polite" hidden></div>
@@ -963,16 +960,31 @@
         }
 
         var mapSection = document.getElementById('map-section');
-        if ('IntersectionObserver' in window && mapSection) {
-            new IntersectionObserver(function(entries, obs) {
-                if (entries.some(function(e) { return e.isIntersecting; })) {
-                    obs.disconnect();
-                    loadLeaflet();
-                }
-            }, { rootMargin: '300px' }).observe(mapSection);
-        } else {
-            loadLeaflet();
+        var mapToggle = document.getElementById('map-toggle');
+
+        function showMap() {
+            mapSection.hidden = false;
+            mapToggle.textContent = 'Hide map';
+            mapToggle.setAttribute('aria-expanded', 'true');
+            if (!leafletRequested) {
+                loadLeaflet();
+            } else if (map) {
+                map.invalidateSize();
+                applyFilters();
+            }
         }
+        function hideMap() {
+            mapSection.hidden = true;
+            mapToggle.textContent = 'Show map';
+            mapToggle.setAttribute('aria-expanded', 'false');
+        }
+        mapToggle.addEventListener('click', function() {
+            if (mapSection.hidden) showMap(); else hideMap();
+        });
+        // The "Map" link in the menu opens the map too
+        document.querySelectorAll('a[href="#map-section"]').forEach(function(link) {
+            link.addEventListener('click', function() { showMap(); });
+        });
 
         // === Filtering ===
         const places = document.querySelectorAll('.place');
@@ -1056,7 +1068,7 @@
             countEl.textContent = visibleCount;
             updateNeighborhoodIntro();
 
-            if (map && visibleBounds.length > 0) {
+            if (map && !mapSection.hidden && visibleBounds.length > 0) {
                 if (visibleBounds.length === 1) map.setView(visibleBounds[0], 14);
                 else map.fitBounds(visibleBounds, { padding: [50, 50] });
             }
@@ -1064,36 +1076,32 @@
             updateURL();
         }
 
-        // Set active state for filter buttons based on URL params
+        // Keep the two menus in step with the active filters
+        var neighborhoodSelect = document.getElementById('neighborhood-select');
+        var priceSelect = document.getElementById('price-select');
+        var clearBtn = document.getElementById('clear-filters-btn');
+
         function syncFilterButtons() {
-            document.querySelectorAll('#neighborhood-filters .filter-btn').forEach(function(b) {
-                b.classList.toggle('active', b.dataset.filter === activeNeighborhood);
-            });
-            document.querySelectorAll('#price-filters .filter-btn').forEach(function(b) {
-                b.classList.toggle('active', b.dataset.price === activePrice);
-            });
+            neighborhoodSelect.value = activeNeighborhood;
+            if (neighborhoodSelect.value !== activeNeighborhood) { activeNeighborhood = 'all'; neighborhoodSelect.value = 'all'; }
+            priceSelect.value = activePrice;
+            if (priceSelect.value !== activePrice) { activePrice = 'all'; priceSelect.value = 'all'; }
+            clearBtn.hidden = (activeNeighborhood === 'all' && activePrice === 'all');
         }
 
-        // Neighborhood filter buttons
-        document.querySelectorAll('#neighborhood-filters .filter-btn').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                activeNeighborhood = btn.dataset.filter;
-                syncFilterButtons();
-                applyFilters();
-            });
+        neighborhoodSelect.addEventListener('change', function() {
+            activeNeighborhood = neighborhoodSelect.value;
+            syncFilterButtons();
+            applyFilters();
         });
 
-        // Price filter buttons
-        document.querySelectorAll('#price-filters .filter-btn').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                activePrice = btn.dataset.price;
-                syncFilterButtons();
-                applyFilters();
-            });
+        priceSelect.addEventListener('change', function() {
+            activePrice = priceSelect.value;
+            syncFilterButtons();
+            applyFilters();
         });
 
-        // Clear filters button
-        document.getElementById('clear-filters-btn').addEventListener('click', function() {
+        clearBtn.addEventListener('click', function() {
             activeNeighborhood = 'all';
             activePrice = 'all';
             syncFilterButtons();
@@ -1103,6 +1111,7 @@
         // Initial render
         syncFilterButtons();
         applyFilters();
+        if (window.location.hash === '#map-section') showMap();
 
         // === Scroll animations (IntersectionObserver) ===
         var animObserver = new IntersectionObserver(function(entries) {
